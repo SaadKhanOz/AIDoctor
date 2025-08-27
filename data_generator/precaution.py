@@ -1,0 +1,130 @@
+import csv
+import random
+
+diseases = [
+    "Flu", "Common Cold", "COVID-19", "Migraine", "Strep Throat", "Food Poisoning", "Heart Disease",
+    "Stomach Infection", "Anemia", "Pneumonia", "Tuberculosis", "Malaria", "Cancer", "Diabetes",
+    "Asthma", "Kidney Disease", "Liver Disease", "Hepatitis A", "Hepatitis B", "Stroke", "Hypertension",
+    "Arthritis", "Leukemia", "Parkinson's Disease", "Alzheimer's Disease", "Urinary Tract Infection",
+    "GERD", "Rheumatoid Arthritis", "Epilepsy", "Crohn's Disease", "Multiple Sclerosis", "Appendicitis",
+    "Gallbladder Disease", "Thyroid Disorder", "Celiac Disease", "Lupus", "Psoriasis", "Eczema",
+    "Tonsillitis", "Sinusitis", "Bronchitis", "Dengue", "Typhoid", "Cholera", "Meningitis", "Whooping Cough",
+    "Scarlet Fever", "Polio", "Zika Virus", "Yellow Fever", "Measles", "Mumps", "Rubella", "Chickenpox",
+    "Shingles", "Ringworm", "Scabies", "Lyme Disease", "Tetanus", "Rabies", "Gonorrhea", "Syphilis",
+    "HIV/AIDS", "Chlamydia", "Trichomoniasis", "Herpes", "Mononucleosis", "Pancreatitis", "Osteoporosis",
+    "Fibromyalgia", "Sickle Cell Anemia", "Hemophilia", "Cystic Fibrosis", "Obesity", "Insomnia",
+    "Sleep Apnea", "Restless Leg Syndrome", "Narcolepsy", "Depression", "Anxiety", "Bipolar Disorder",
+    "Schizophrenia", "PTSD", "Obsessive-Compulsive Disorder", "ADHD", "Autism Spectrum Disorder", 
+    "Dyslexia", "Conduct Disorder", "Bulimia", "Anorexia", "Alcoholism", "Drug Addiction", 
+    "Glaucoma", "Cataract", "Macular Degeneration", "Conjunctivitis", "Dry Eye Syndrome", "Otitis Media",
+    "Tinnitus", "Hearing Loss", "Vertigo", "Bell’s Palsy", "Trigeminal Neuralgia", "ALS",
+    "Spinal Cord Injury", "Carpal Tunnel Syndrome", "Sciatica", "Gout", "Bursitis", "Plantar Fasciitis",
+    "Tendonitis", "ACL Injury", "Bone Fracture", "Osteoarthritis", "Skin Cancer", "Lung Cancer",
+    "Colon Cancer", "Breast Cancer", "Prostate Cancer", "Oral Cancer", "Esophageal Cancer", 
+    "Pancreatic Cancer", "Throat Cancer", "Laryngeal Cancer", "Bladder Cancer", "Testicular Cancer",
+    "Cervical Cancer", "Ovarian Cancer", "Endometriosis", "Polycystic Ovary Syndrome", "Infertility",
+    "Menstrual Disorders", "Menopause", "Prostatitis", "Erectile Dysfunction", "Premature Ejaculation",
+    "Benign Prostatic Hyperplasia", "Gallstones", "Kidney Stones", "Acid Reflux", "Constipation",
+    "Irritable Bowel Syndrome", "Ulcerative Colitis", "Diverticulitis", "Gastritis", "Peptic Ulcer",
+    "Hiatal Hernia", "Lactose Intolerance", "Food Allergies", "Shellfish Allergy", "Peanut Allergy",
+    "Dust Allergy", "Pollen Allergy", "Pet Allergy", "Astigmatism", "Myopia", "Hyperopia",
+    "Color Blindness", "Amblyopia", "Motion Sickness", "Jet Lag", "Altitude Sickness",
+    "Dehydration", "Hypothermia", "Heat Stroke", "Sunburn", "Burns", "Frostbite", "Snake Bite",
+    "Bee Sting", "Insect Bite Allergy", "Lead Poisoning", "Mercury Poisoning", "Carbon Monoxide Poisoning",
+    "Radiation Sickness", "Anaphylaxis", "Sepsis", "Laryngitis", "Pharyngitis", "Encephalitis",
+    "Myocarditis", "Pericarditis", "Endocarditis", "Aneurysm", "Varicose Veins", "Deep Vein Thrombosis",
+    "Pulmonary Embolism", "Sarcoidosis", "Sjogren’s Syndrome", "Raynaud's Disease", "Cushing’s Syndrome",
+    "Addison’s Disease", "Graves’ Disease", "Hashimoto’s Thyroiditis", "Wilson’s Disease", 
+    "Gilbert’s Syndrome", "Marfan Syndrome", "Turner Syndrome", "Klinefelter Syndrome", 
+    "Tourette Syndrome", "Reye’s Syndrome", "Kawasaki Disease", "Hand-Foot-and-Mouth Disease",
+    "Impetigo", "Boils", "Cellulitis", "Warts", "Lichen Planus"
+]
+
+precautions = [
+    "Stay hydrated", "Get plenty of rest", "Take prescribed medications", "Avoid stress", 
+    "Practice good hygiene", "Eat a balanced diet", "Exercise regularly", "Avoid close contact with infected individuals",
+    "Wear a mask in public", "Wash hands frequently", "Use hand sanitizer", "Avoid smoking", 
+    "Limit alcohol consumption", "Avoid large crowds", "Keep wounds covered", "Monitor your symptoms",
+    "Take breaks to reduce stress", "Avoid extreme temperatures", "Avoid heavy lifting", 
+    "Take prescribed pain relievers", "Stay home when sick", "Avoid allergens", "Limit exposure to sunlight",
+    "Wear sunscreen", "Drink warm fluids", "Avoid cold foods and drinks", "Use a humidifier", 
+    "Rest your voice", "Get a flu shot annually", "Consider vaccination for preventable diseases", 
+    "Maintain a healthy weight", "Use mosquito repellent", "Avoid undercooked food", 
+    "Stay indoors during peak pollen times", "Avoid touching your face", "Practice mindfulness", 
+    "Monitor blood sugar levels", "Control blood pressure", "Manage cholesterol levels", 
+    "Take medications on time", "Avoid excessive caffeine intake", "Maintain a healthy sleep routine", 
+    "Avoid sudden temperature changes", "Use over-the-counter medication for pain relief", 
+    "Avoid contact with pet dander", "Increase fiber intake", "Take probiotics", "Use a saline solution", 
+    "Elevate swollen limbs", "Avoid strenuous exercise during illness", "Avoid salty foods", 
+    "Minimize alcohol consumption", "Avoid stress-inducing activities", "Use anti-inflammatory medications", 
+    "Get vaccinated for pneumonia", "Avoid physical exertion", "Avoid strenuous work", "Use protective equipment when handling chemicals", 
+    "Avoid exposure to sick individuals", "Use an air purifier", "Limit salt intake", 
+    "Avoid dairy products if lactose intolerant", "Keep windows closed during allergy season", 
+    "Stay on a strict medication regimen", "Monitor your heart rate", "Practice deep breathing", 
+    "Avoid excessive heat", "Use prescribed antibiotics", "Drink herbal teas", "Take vitamin D supplements", 
+    "Use anti-itch creams", "Limit sugar intake", "Use mosquito nets", "Rest with your feet elevated", 
+    "Avoid consuming raw meats", "Avoid touching shared objects", "Follow a low-fat diet", 
+    "Use nasal sprays for congestion", "Avoid close contact with pets during illness", 
+    "Wash fruits and vegetables thoroughly", "Avoid exposure to loud noises", "Avoid exposure to bright lights", 
+    "Maintain a calm environment", "Practice gentle stretching", "Take iron supplements for anemia", 
+    "Avoid being near smokers", "Avoid strong odors", "Check your blood oxygen levels", 
+    "Limit dairy intake", "Drink plenty of fluids to prevent dehydration", "Avoid rough activities", 
+    "Avoid working with hazardous chemicals", "Ensure a well-ventilated living space", 
+    "Use a heating pad for muscle pain", "Consult with a specialist for specific symptoms", 
+    "Wear compression stockings", "Eat small, frequent meals", "Avoid fried or greasy foods", 
+    "Rest with legs elevated", "Try acupuncture for relief", "Avoid prolonged sitting", 
+    "Practice yoga for relaxation", "Avoid high-altitude areas", "Get annual check-ups", 
+    "Try physical therapy for muscle strength", "Avoid harsh weather conditions", 
+    "Monitor body temperature", "Use a hot water bottle for cramps", "Avoid caffeine after 6 PM", 
+    "Limit TV or screen time before bed", "Avoid late-night meals", "Reduce sodium intake", 
+    "Take a warm bath to ease pain", "Use antihistamines for allergic reactions", 
+    "Keep your living environment clean", "Use allergy-free pillows and bedding", 
+    "Follow a heart-healthy diet", "Monitor urine output", "Avoid spicy foods", 
+    "Avoid heavy perfumes", "Use essential oils for relaxation", "Follow a low-carb diet", 
+    "Keep your home dust-free", "Use saltwater gargle for throat infections", 
+    "Consider a physical exam for unexplained symptoms", "Take multivitamins", 
+    "Avoid exposure to strong cleaning chemicals", "Limit sugar in your diet", "Use over-the-counter antihistamines", 
+    "Keep your environment clean and clutter-free", "Avoid dairy if lactose intolerant", 
+    "Exercise within your physical limits", "Avoid prolonged sun exposure", "Take vitamin C supplements", 
+    "Take prescribed antifungals", "Monitor your weight regularly", "Engage in stress-reducing activities", 
+    "Get enough sleep", "Avoid prolonged standing", "Wear comfortable shoes", 
+    "Practice good posture", "Engage in light physical activities", "Maintain healthy gut health", 
+    "Consult a doctor before taking new medications", "Stay away from people with active infections", 
+    "Try deep tissue massage for pain relief", "Avoid eating foods that cause bloating", 
+    "Take prescribed antidepressants for mood regulation", "Consult with a dietician for proper nutrition", 
+    "Avoid sugary drinks", "Take prescribed insulin for diabetes", "Practice mindfulness meditation", 
+    "Get regular eye exams", "Monitor cholesterol levels", "Limit processed food intake", 
+    "Use stress-relieving techniques", "Engage in moderate physical activity", "Minimize noise exposure", 
+    "Maintain a balanced lifestyle", "Seek medical attention for unusual symptoms", 
+    "Drink green tea for its health benefits", "Avoid exposure to chemicals", "Avoid excessive sitting", 
+    "Take calcium supplements for bone health", "Avoid heavy lifting", "Maintain an active lifestyle", 
+    "Get vaccinated for flu season", "Wear protective gear when working with machinery", 
+    "Use a humidifier for dry air", "Avoid excessive cold temperatures", "Increase omega-3 fatty acid intake", 
+    "Stay on a prescribed medication regimen", "Avoid driving while feeling unwell", 
+    "Take prescribed anti-depressants", "Do not self-medicate", "Try natural remedies as advised by a doctor", 
+    "Avoid caffeine if you have heart disease", "Follow a cholesterol-lowering diet", "Limit processed foods", 
+    "Keep your home and workplace allergen-free", "Keep your stress levels low", "Monitor your blood pressure", 
+    "Drink herbal infusions", "Stay indoors during allergy season", "Avoid chemicals when possible", 
+    "Practice good dental hygiene", "Take prescribed medication for infections", "Consult a therapist for emotional support", 
+    "Avoid lifting heavy objects", "Try breathing exercises", "Minimize heavy physical activity", 
+    "Take breaks when feeling tired", "Increase potassium intake", "Follow a healthy, low-fat diet"
+]
+
+
+# Generate CSV
+with open('datasets/disease_precautions.csv', 'w', newline='') as csvfile:
+    fieldnames = ['Disease', 'Precaution_1', 'Precaution_2', 'Precaution_3', 'Precaution_4']
+    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+    writer.writeheader()
+
+    for disease in diseases:
+        selected = random.sample(precautions, k=4)
+        writer.writerow({
+            'Disease': disease,
+            'Precaution_1': selected[0],
+            'Precaution_2': selected[1],
+            'Precaution_3': selected[2],
+            'Precaution_4': selected[3]
+        })
+
+print("✅ Generated 'disease_precautions.csv'")
